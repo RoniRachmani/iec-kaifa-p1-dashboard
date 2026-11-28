@@ -161,7 +161,11 @@ Stats, the plan comparison and the hourly chart read only these, about 8,800 row
 
 Source: [IEC English tariff sheet](reference/tariffs/iec-electricity-tariffs-2026-07.pdf) (tariff update 1726).
 
-**Flat residential rate:** 63.52 ag/kWh (₪0.6352). Fixed charge for a bi-monthly single-phase customer: distribution ₪11.76 + supply ₪18.41 = ₪30.17/month, plus a capacity charge of ₪7.29 per kVA per year. The dashboard is set to ₪0.6352 for all three registers.
+**Flat residential rate:** 63.52 ag/kWh (₪0.6352). The dashboard is set to ₪0.6352 for all three registers.
+
+**Fixed charges (bi-monthly low-voltage, prorated by days in billing period):**
+- Distribution + supply: ₪11.76 + ₪18.41 = **₪30.17/month** (flat single-phase), ₪13.64 + ₪18.33 = **₪31.97/month** (flat three-phase), or ₪37.88 + ₪18.33 = **₪56.21/month** (TOU).
+- Capacity: **₪7.29 per kVA per year** (`Amps × 230 V × phases / 1000`), giving total monthly fixed charges on flat rate of **₪33.66** (1×25 A, 5.75 kVA), **₪35.76** (1×40 A, 9.20 kVA), **₪42.45** (3×25 A, 17.25 kVA), or **₪48.74** (3×40 A, 27.60 kVA). Private suppliers pass these through unchanged.
 
 **Time-of-use (low voltage), ag/kWh:**
 
@@ -170,8 +174,6 @@ Source: [IEC English tariff sheet](reference/tariffs/iec-electricity-tariffs-202
 | Summer | Jun–Sep | 172.23 | 50.42 |
 | Winter | Dec–Feb | 114.70 | 46.63 |
 | Spring/Autumn | Mar–May, Oct–Nov | 49.58 | 45.78 |
-
-TOU fixed charge for a bi-monthly low-voltage customer: ₪37.88 + ₪18.33 = ₪56.21/month (₪26/month more than flat).
 
 **Peak hours** (Israel time):
 - Summer: Sun–Thu 17–23. Fri and Sat are off-peak all day.

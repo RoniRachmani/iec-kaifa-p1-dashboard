@@ -6,6 +6,36 @@ The dashboard's "Supplier plans" card uses these offers, coded in [`tariffs/plan
 
 When supplier offers change, update [`tariffs/plans.json`](../tariffs/plans.json) and record the new offers and source date in a dated note. Use the [July 2026 IEC tariff sheet](reference/tariffs/iec-electricity-tariffs-2026-07.pdf) for the baseline in this snapshot.
 
+## IEC baseline tariffs (from 1 July 2026, incl. 18% VAT)
+
+Source: [IEC English tariff sheet](reference/tariffs/iec-electricity-tariffs-2026-07.pdf) (tariff update 1726).
+
+- **Flat residential rate:** 63.52 ag/kWh (₪0.6352).
+- **Time-of-use (TOU / תעו"ז, low voltage), ag/kWh:**
+
+| Season | Months | Peak | Off-peak | Peak hours (Israel time) |
+|---|---|---|---|---|
+| Summer | Jun–Sep | 172.23 | 50.42 | Sun–Thu 17:00–23:00 (Fri & Sat off-peak all day) |
+| Winter | Dec–Feb | 114.70 | 46.63 | Every day 17:00–22:00 |
+| Spring/Autumn | Mar–May, Oct–Nov | 49.58 | 45.78 | Sun–Thu 17:00–22:00 (Fri & Sat off-peak all day) |
+
+Holidays count as Saturday and their eves as Friday.
+
+### Fixed charges (bi-monthly low-voltage, incl. 18% VAT)
+
+Set by the Electricity Authority and prorated by the number of days in each billing period. Private suppliers pass these through unchanged; discounts apply only to the per-kWh energy charge.
+
+1. **Distribution:** ₪11.76/mo (flat single-phase), ₪13.64/mo (flat three-phase), or ₪37.88/mo (TOU).
+2. **Supply:** ₪18.41/mo (flat single-phase) or ₪18.33/mo (flat three-phase / TOU).
+3. **Capacity:** ₪7.29 per kVA per year (₪0.6075/kVA/mo), based on main breaker size (`Amps × 230 V × phases / 1000`):
+
+| Breaker | Capacity | Capacity/mo | Flat total/mo | TOU total/mo |
+|---|---|---|---|---|
+| 1×25 A | 5.75 kVA | ₪3.49 | ₪33.66 | ₪59.70 |
+| 1×40 A | 9.20 kVA | ₪5.59 | ₪35.76 | ₪61.80 |
+| 3×25 A | 17.25 kVA | ₪10.48 | ₪42.45 | ₪66.69 |
+| 3×40 A | 27.60 kVA | ₪16.77 | ₪48.74 | ₪72.98 |
+
 ## English summary
 
 | Supplier | Plan | Discount | When | Notes |

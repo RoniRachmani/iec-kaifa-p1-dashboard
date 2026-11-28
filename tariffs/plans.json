@@ -3,7 +3,8 @@
   "notes": [
     "Days: 0 = Sunday ... 6 = Saturday. Hours are local time; 'to' < 'from' means the window crosses midnight and belongs to the night it starts on.",
     "Discounts apply to the energy charge only. Holidays are treated as normal days.",
-    "Not modelled: Cellcom 'small bill' (5-10% by consumption) and Pazgas (10% credit in the Yellow app, up to 50/month)."
+    "Tiered plans pick the discount from the projected monthly energy cost (up_to in ₪; final tier has no up_to).",
+    "Not modelled: Pazgas (10% credit in the Yellow app, up to 50/month)."
   ],
   "plans": [
     {"supplier": "Super Power (Electra)", "name": "Fixed", "discount": 6.5},
@@ -13,6 +14,7 @@
     {"supplier": "Bezeq Energy", "name": "Smart day", "discount": 15, "days": [0,1,2,3,4], "from": 7, "to": 17},
     {"supplier": "Bezeq Energy", "name": "Smart night", "discount": 20, "days": [0,1,2,3,4], "from": 23, "to": 7},
     {"supplier": "Cellcom Energy", "name": "Fixed", "discount": 6},
+    {"supplier": "Cellcom Energy", "name": "Small bill, big discount", "tiers": [{"up_to": 149, "discount": 10}, {"up_to": 199, "discount": 8}, {"up_to": 299, "discount": 6}, {"discount": 5}], "condition": "by monthly bill: 10% ≤₪149, 8% ≤₪199, 6% ≤₪299, 5% ₪300+"},
     {"supplier": "Cellcom Energy", "name": "Work from home", "discount": 15, "days": [0,1,2,3,4], "from": 7, "to": 17},
     {"supplier": "Cellcom Energy", "name": "Afternoon / evening", "discount": 18, "days": [0,1,2,3,4], "from": 14, "to": 20},
     {"supplier": "Cellcom Energy", "name": "Night", "discount": 20, "days": [0,1,2,3,4], "from": 23, "to": 7},

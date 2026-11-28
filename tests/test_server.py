@@ -621,6 +621,24 @@ class Summary(unittest.TestCase):
         self.assertAlmostEqual(night["share"], 0.5, places=2)
         self.assertAlmostEqual(fixed["share"], 1.0, places=6)
 
+    def test_tiered_plan_picks_discount_from_monthly_cost(self):
+        from datetime import datetime
+        st = Store(self.path)
+        # 2 hours at 0.3 kW => ~219 kWh/month; at 0.6352/kWh => ~139 NIS/month (<=149 -> 10%)
+        t0 = datetime(2026, 11, 1, 10, 0).timestamp()
+        for k in range(721):
+            st.add(rec(t0 + k * 10, [0.0, 0.0, 0.3 * k * 10 / 3600]))
+        with mock.patch.object(server.time, "time", return_value=t0 + 7300):
+            low = st.plans([0.6352, 0.6352, 0.6352], 28)
+            mid = st.plans([0.8, 0.8, 0.8], 28)    # ~175 NIS/month (<=199 -> 8%)
+            high = st.plans([2.0, 2.0, 2.0], 28)   # ~438 NIS/month (300+ -> 5%)
+        st.close()
+        pick = lambda r: next(p for p in r["plans"] if p["name"] == "Small bill, big discount")
+        self.assertEqual(pick(low)["discount"], 10)
+        self.assertEqual(pick(mid)["discount"], 8)
+        self.assertEqual(pick(high)["discount"], 5)
+        self.assertAlmostEqual(pick(low)["effective"], 10.0, places=4)
+
 
 if __name__ == "__main__":
     unittest.main()

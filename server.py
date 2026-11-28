@@ -49,6 +49,18 @@ def in_window(sunday_day, hour, plan):
     return (hour >= a and sunday_day in days) or (hour < b and (sunday_day - 1) % 7 in days)
 
 
+def plan_discount(plan, monthly_cost):
+    """Discount percentage for a plan. Tiered plans pick the first tier whose up_to >= monthly_cost."""
+    if "tiers" not in plan:
+        return plan["discount"]
+    if monthly_cost is None:
+        return plan["tiers"][-1]["discount"]
+    for tier in plan["tiers"]:
+        if "up_to" not in tier or monthly_cost <= tier["up_to"]:
+            return tier["discount"]
+    return plan["tiers"][-1]["discount"]
+
+
 # ---------------------------------------------------------------- parsing
 # (voltage, current, power imported, power exported) per phase
 PHASE_CODES = [
@@ -456,10 +468,13 @@ class Store:
                 if in_window(sd, hour, p):
                     in_cost[i] += c; in_kwh[i] += e
         month = 30.44 * 86400
+        cost_per_month = cost / covered * month if covered else None
         out = []
         for i, p in enumerate(plans):
-            save = in_cost[i] * p["discount"] / 100
+            disc = plan_discount(p, cost_per_month)
+            save = in_cost[i] * disc / 100
             out.append({**p,
+                        "discount": disc,
                         "share": in_kwh[i] / kwh if kwh else None,
                         "saved": save,
                         "per_month": save / covered * month if covered else None,
@@ -469,7 +484,7 @@ class Store:
             "source": spec.get("source"), "notes": spec.get("notes", []),
             "covered_s": covered, "first": first, "last": last, "days_seen": len(dow_seen),
             "kwh": kwh, "cost": cost,
-            "cost_per_month": cost / covered * month if covered else None,
+            "cost_per_month": cost_per_month,
             "plans": out,
         }
 
