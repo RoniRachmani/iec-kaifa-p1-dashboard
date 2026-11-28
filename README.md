@@ -89,6 +89,7 @@ A log from before this check existed is claimed by the first meter whose counter
 - [ESP32 board notes](docs/esp32-board.md) cover the board on hand, with close-ups, pin labels, and firmware details.
 - [Standalone ESP32 reader](docs/esp32-reader.md) covers parts and wiring for an always-on reader.
 - [July 2026 supplier plans](docs/supplier-plans-2026-07.md) records the electricity offers used by the dashboard.
+- [IEC personal area and TOU calculator](docs/iec-portal.md) covers IEC's remote-reading consumption API, its online TOU calculator, their caveats, and how to cross-check or import data locally.
 
 ## Run in the background
 
